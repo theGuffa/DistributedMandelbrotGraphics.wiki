@@ -41,6 +41,8 @@ Separating the real and imaginary parts of the numbers, we get these two functio
 
 `Zi = 2 * Zr * Zi + Ci`
 
+This two functions should be calculated in parallel, so that you get a new set of Zr and Zi values from the previous set.
+
 From this we can write code that uses regular floating point variables:
 
 ```
@@ -51,15 +53,16 @@ int Calculate(double Cr, double Ci) {
   double Zi = Ci;
   while (iterations < maxIterations && (Zr * Zr + Zi * Zi) < 4) {
     double newZr = Zr * Zr - Zi * Zi + Cr;
-    Zi = 2 * Zr * Zi + Ci;
+    double newZi = 2 * Zr * Zi + Ci;
     Zr = newZr;
+    Zi = newZi;
     iterations++;
   }
   return iterations;
 }
 ```
 
-This can be optimized a bit by only squaring Zr and Zi once:
+This can be optimized a bit by only squaring Zr and Zi once, and rearraning the calculations a bit:
 
 ```
 int Calculate(double Cr, double Ci) {
